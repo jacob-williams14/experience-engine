@@ -13,14 +13,14 @@ import { fileURLToPath } from "url";
  * `~/Projects/brainspace`. An empty value counts as unset, and a leading `~` is expanded, so a
  * quoted `"~/…"` or a blank variable can never point the scripts at the current directory.
  */
-export function resolveBrainspaceRoot(value = process.env.BRAINSPACE_ROOT): string {
+export function resolveBrainspaceRoot(value: string | undefined): string {
 	const raw = value?.trim();
 	if (!raw) return join(homedir(), "Projects", "brainspace");
 	if (raw === "~" || raw.startsWith("~/")) return join(homedir(), raw.slice(1));
 	return isAbsolute(raw) ? raw : resolve(raw);
 }
 
-export const BRAINSPACE_ROOT = resolveBrainspaceRoot();
+export const BRAINSPACE_ROOT = resolveBrainspaceRoot(process.env.BRAINSPACE_ROOT);
 
 /**
  * The KB paths the scripts use. The full read/write contract, including paths only skills touch,

@@ -8,6 +8,13 @@ versioning scheme is adopted.
 
 ## [Unreleased]
 
+### Fixed — config test no longer fails when `BRAINSPACE_ROOT` is set
+
+- `resolveBrainspaceRoot` defaulted its argument to `process.env.BRAINSPACE_ROOT`, so the test
+  for the unset fallback read the real env var and failed on any machine that sets it. The
+  function now resolves only the value it's given; the exported `BRAINSPACE_ROOT` passes the env
+  var explicitly, so the scripts behave the same.
+
 ### Changed — AGENTS.md read/write contract matches what the skills do
 
 - AGENTS.md links brainspace's `knowledge-base.md` as the only read/write contract instead of
