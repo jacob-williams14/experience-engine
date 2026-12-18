@@ -8,6 +8,14 @@ versioning scheme is adopted.
 
 ## [Unreleased]
 
+### Added — jd-analyzer unattended mode
+
+- brainspace's triage routine now scores captured job links with no one present, so
+  `jd-analyzer` gains an unattended mode: location is answered from the target profile instead
+  of a question, the posting is read with WebFetch (ATS JSON first), an unreadable posting
+  writes nothing, and the analysis is always saved in a shape the brainspace PR sorter accepts
+  (no copied job description, lines under 1000 characters, no client names).
+
 ### Fixed — config test no longer fails when `BRAINSPACE_ROOT` is set
 
 - `resolveBrainspaceRoot` defaulted its argument to `process.env.BRAINSPACE_ROOT`, so the test
